@@ -1,0 +1,178 @@
+/*
+ * ESTILOS GENERALES Y FONDO DE AMOR
+ */
+body {
+    background-color: #1a0000; /* Fondo negro intenso */
+    color: #ffcccc; /* Texto en rosa suave */
+    font-family: 'Georgia', serif; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden; 
+    /* Efecto de brillo sutil en el centro */
+    background-image: radial-gradient(circle at center, rgba(255, 50, 50, 0.1) 0%, transparent 70%);
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* --- Animación de Corazones Flotantes (¡Nueva!) --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 0, 0, 0.3) 1px, transparent 1%) 0 0,
+        radial-gradient(circle at 90% 80%, rgba(255, 50, 50, 0.5) 1px, transparent 1%) 10px 10px;
+    background-size: 20px 20px;
+    animation: flotar 30s linear infinite;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes flotar {
+    from { background-position: 0 0; }
+    to { background-position: 100% 100%; }
+}
+
+/* --- Contenedor Inicial --- */
+#contenedor-inicial {
+    padding: 35px;
+    border: 5px solid #cc3333; 
+    border-radius: 25px;
+    background-color: rgba(50, 0, 0, 0.95); /* Más opaco */
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8); /* Brillo más fuerte */
+    max-width: 90%;
+}
+
+.texto-principal {
+    color: #ff9999;
+    font-size: 2.5em;
+    margin-bottom: 25px;
+    animation: pulso 1.5s infinite alternate; 
+    text-shadow: 0 0 10px #ff6666; /* Más brillo en el texto */
+}
+
+#boton-revelar {
+    padding: 20px 40px;
+    font-size: 1.4em;
+    cursor: pointer;
+    background-color: #cc3333; 
+    color: white;
+    border: none;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(204, 51, 51, 0.8);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#boton-revelar:hover {
+    background-color: #ff6666;
+    transform: scale(1.1);
+}
+
+/* --- Estilos de la Sorpresa --- */
+
+#contenedor-sorpresa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+/* --- Rosas que Crecen y Giran (¡Nueva!) --- */
+.rosas-animadas {
+    width: 350px;
+    max-width: 90%;
+    margin: 30px 0;
+    box-shadow: 0 0 50px rgba(255, 50, 50, 1.2), 0 0 30px rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    animation: crecerGirar 5s ease-out forwards, vibrar 2.5s 5s infinite ease-in-out; 
+    transform: scale(0); /* Empieza invisible */
+    opacity: 0;
+    border: 5px solid white; 
+}
+
+/* --- Estilo del Mensaje Flotante (Tipo Terminal Animada) --- */
+.mensaje-flotante {
+    background-color: rgba(255, 220, 220, 0.98);
+    color: #8b0000; 
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    font-size: 1.3em;
+    font-style: italic;
+    box-shadow: 0 0 25px rgba(255, 150, 150, 0.9);
+    max-width: 95%;
+    min-height: 100px;
+    opacity: 0; /* Empieza invisible */
+    animation: fadeIn 2s 1s forwards; /* Aparece después de 1 segundo */
+}
+
+.linea-animada {
+    /* Estilo para simular tecleo */
+    overflow: hidden; 
+    border-right: .15em solid orange; /* Cursor parpadeante */
+    white-space: nowrap; 
+    margin: 0 auto; 
+    letter-spacing: .15em; 
+    font-weight: bold;
+}
+
+
+/* --- Animaciones --- */
+@keyframes pulso {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.08); opacity: 0.9; }
+}
+
+@keyframes crecerGirar {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes vibrar {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-0.5deg); }
+    50% { transform: rotate(0.5deg); }
+    75% { transform: rotate(-0.5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* --- Media Query para Teléfonos --- */
+@media (max-width: 600px) {
+    .texto-principal {
+        font-size: 1.8em; 
+    }
+    .mensaje-flotante {
+        font-size: 1em; 
+        padding: 20px;
+    }
+    .rosas-animadas {
+        width: 250px;
+    }
+    #boton-revelar {
+        padding: 15px 30px;
+        font-size: 1.2em;
+    }
+}
